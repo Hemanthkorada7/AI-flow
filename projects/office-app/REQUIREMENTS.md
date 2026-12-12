@@ -1,94 +1,77 @@
-# Requirements — baseline v1.0 (reconstructed)
+# DISC-001 — Office App requirements baseline v1.0
+Status: Stakeholder-approved v1.0 (2026-12-12); independent review and canonical merge pending.
+Date: 2026-12-12. Owner: P01. Product ID: office-app.
 
-Project office-app / DISC-001 / P01
+## Product vision and users
+An advanced, completely offline Android office suite for personal and public users. Users include students, professionals, and general document users (proposed personas, not a limitation). No application accounts or server-side roles. Device owner/user accesses only authorized documents. Android 10/API 29 minimum; phone and tablet; APK and AAB distribution. Public distribution does not imply that Play Store publication is authorized.
 
-RECONSTRUCTION — independent reconciliation required. The exact approved v1.0 tables were not retrievable; the earlier discovery draft (FR-001–014, NFR-001–012, AC-001–015), later explicit stakeholder decisions and approved baseline summary were recovered. Existing draft identifiers and intent are retained where possible; expanded IDs, test wording, mappings and roadmap are proposed normalization, not a verbatim copy or newly approved scope. Resolve any discrepancy with Product Owner before merge/completion. No application tests executed.
+## Scope and classification
+M = mandatory product requirement; P = mandatory roadmap capability, phased after initial release; U = mandatory target under feasibility gate, not silently removed or promised without evidence. Phases below are proposed release boundaries, not approved implementation plans. A release may claim only explicitly supported formats/features. All phased and unresolved requirements remain in the product backlog; any change requires user approval.
 
-## Scope
-Personal and public use; production-grade advanced mobile Office editing; Android 10+ phones/tablets; strict offline operation with no INTERNET permission, remote document processing, ads, analytics or mandatory online authentication. Premium iOS-inspired unified workspace and light/dark/system themes. Open-source/license-compatible preferred, no paid SDK/service without explicit approval. Phased production-quality features; no simulated production functionality. Full PDF text/image editing and full native DOC/XLS/PPT editing/saving remain targets requiring engine validation, not silently reduced scope.
-
-## Functional requirements
-| ID | Module | Scope | Requirement |
+| ID | Class | Phase | Requirement |
 |---|---|---|---|
-| FR-001 | Documents | Core | DOCX create/edit/save; advanced text, styles, tables, images, headers/footers, page layout, undo/redo. |
-| FR-002 | Spreadsheets | Core | XLSX create/edit/save; cell CRUD, formulas, filters, sorting, charts, worksheets, formatting. |
-| FR-003 | Presentations | Core | PPTX create/edit/save; slides, layouts, text, images, shapes, presentation mode. |
-| FR-004 | PDF | Core + feasibility gate | View, create, annotate, merge, split, rotate, reorder/delete pages; full existing text/image content editing required as target and must be proved, not replaced by annotations. |
-| FR-005 | CSV/TXT | Core | CSV row/column CRUD, filters, sorting, export; TXT create/edit/save; preserve encoding and delimiters. |
-| FR-006 | File manager | Core | Unified workspace; create, open, rename, copy, move, search, share and delete authorized files with confirmation. |
-| FR-007 | Conversion | Phased | Offline supported Office-to-PDF, spreadsheet-to-CSV and other approved conversions; report fidelity; conversion is not native legacy editing. |
-| FR-008 | Recovery | Core | Autosave, undo/redo, crash recovery and safe saves. |
-| FR-009 | Appearance | Core | Premium iOS-inspired UI with light, dark and system themes; responsive phone/tablet workspace. |
-| FR-010 | Privacy | Core | Strictly offline; no INTERNET permission, remote processing, analytics, ads or mandatory login/authentication. |
-| FR-011 | Scanner | Phased | Camera scanning, cropping, perspective correction, multi-page PDF generation. |
-| FR-012 | OCR | Phased | Offline extraction and export of recognized text; report supported languages and accuracy. |
-| FR-013 | Security | Core + phased | Secure local handling; evaluate optional biometric app lock and protected documents; no mandatory online auth. |
-| FR-014 | Printing | Phased | Android local printing and explicit document sharing without app network access. |
-| FR-015 | Legacy Office | Feasibility gate | Evaluate native DOC/XLS/PPT opening, full editing and saving; test round trips; no conversion-only downgrade without explicit approval. |
-| FR-016 | OpenDocument | Feasibility gate | Evaluate ODT/ODS/ODP native edit/save and fidelity; confirm scope and limitations during planning. |
-| FR-017 | Fidelity and integrity | Core | Validate formats and round-trip fidelity; safe error handling and warnings for unsupported or lossy operations. |
-| FR-018 | Production artifacts | Core | GitHub Actions builds APK/AAB with secure signing, reproducible toolchain, verified installability; no placeholder production features. |
+| FR-001 | M | R2 | DOCX editor: create/open/edit/save; text, paragraphs, styles, lists, tables, images, page layout, headers/footers and find/replace. |
+| FR-002 | M | R3 | XLSX editor: cell/row/column CRUD, formatting, formulas, references, recalculation, worksheets, filters, sorting, charts and freeze panes. Document formula support and errors. |
+| FR-003 | M | R4 | PPTX editor: create/edit/reorder/delete slides, text, images, shapes, themes/layouts and slideshow preview. |
+| FR-004 | M | R1 | PDF read, search when text exists, create, annotate, merge/split, rotate/reorder/delete pages. Preserve original on failed operation. |
+| FR-005 | M | R1 | CSV create/open/edit/save, row/column CRUD, filtering/sorting, delimiter and encoding handling, quoted fields. |
+| FR-006 | M | R1 | Unified workspace: browse authorized locations, recent files, favorites, search, create/rename/copy/move/delete/share, metadata, confirmation and safe conflict handling. |
+| FR-007 | P | R5 | Local conversion of declared Office formats to PDF and spreadsheet to CSV, with explicit loss warnings; other conversions only where validated. |
+| FR-008 | M | R1+ | Undo/redo for declared edit operations, autosave checkpoints, recovery and safe save for each released editor. |
+| FR-009 | M | R1+ | iOS-inspired light/dark/system themes, consistent navigation and adaptive layouts. |
+| FR-010 | M | R1+ | On-device processing; no INTERNET permission in merged release manifest, network dependency, mandatory login, telemetry or ads. |
+| FR-011 | P | R5 | Camera scan, crop, rotate, multi-page PDF; optional camera permission only when needed. |
+| FR-012 | P | R5 | Bundled offline OCR; extract/copy/export text and searchable PDF where validated. English is the approved initial language; other languages require planning. |
+| FR-013 | P | R5 | Optional biometric/device-credential app lock and protected document handling where supported; never represent app lock as file encryption. |
+| FR-014 | P | R5 | Android print/share via explicit user action; no in-app networking, document exposure or silent uploads. External print/share targets may communicate independently; disclose this and do not require them for offline core operations. |
+| FR-015 | U | R0/R6 | Native DOC/XLS/PPT create/edit/save in original format (not conversion-only). Verify engine support and round-trip fidelity. Any fallback or scope reduction needs approval. |
+| FR-016 | U | R0/R6 | Full PDF content editing including existing text/images, object placement and save; assess fonts, layout, scanned pages, protected/signed PDFs. Distinguish OCR overlays and annotations from real edits. |
+| FR-017 | M | R1 | TXT create/open/edit/save with declared encoding support, preservation of line breaks and warnings on lossy conversion. |
+| FR-018 | P/U | R0/R6 | ODT/ODS/ODP create/view/edit/save as proposed in original discovery; evaluate engine feasibility; include in the approved roadmap, subject to technical feasibility. |
 
-## Nonfunctional requirements
-| ID | Area | Requirement |
-|---|---|---|
-| NFR-001 | Availability | Core operations in airplane mode. |
-| NFR-002 | Privacy | No INTERNET permission, unauthorized transmission, remote processing, telemetry, ads or mandatory online auth. |
-| NFR-003 | Integrity | Failed saves never corrupt originals. |
-| NFR-004 | Performance | Cold startup target within 3 seconds on agreed reference device (earlier draft); confirm device, thresholds and resource budgets in PLAN-001. |
-| NFR-005 | Compatibility | Android 10+ phones/tablets. |
-| NFR-006 | Usability | Responsive phone/tablet layouts and touch interactions. |
-| NFR-007 | Accessibility | TalkBack, scalable text, contrast and focus order. |
-| NFR-008 | Maintainability | Modular independently testable components; documented interfaces. |
-| NFR-009 | Security | Validate malformed files; enforce storage permissions and least privilege. |
-| NFR-010 | Reliability | Recover unsaved changes after unexpected termination. |
-| NFR-011 | Licensing | Prefer open-source and license-compatible dependencies; no paid SDK/services without explicit approval; verify distribution obligations. |
-| NFR-012 | Storage | Access only user-authorized files/directories. |
-| NFR-013 | Build reproducibility | Pinned toolchain, secure signing and CI APK/AAB artifacts. |
-| NFR-014 | Interoperability | Representative fixtures and independent readers; explicitly disclose unsupported features. |
-| NFR-015 | Production quality | Phased releases meet approved acceptance/security criteria; no placeholders; no release without gates. |
+## Non-functional and engineering requirements
+| ID | Requirement |
+|---|---|
+| NFR-001 | All released core functions work in airplane mode after installation, including OCR without model downloads. No network required for launch, editing, or saving. |
+| NFR-002 | No ads, analytics, remote processing, telemetry, account requirement or unauthorized data egress. Verify release manifest and dependency behavior. |
+| NFR-003 | Safe saves preserve last valid original on failure. Prefer verified temp output plus atomic replace where supported; otherwise safe backup/save-as with clear error. |
+| NFR-004 | Proposed cold-start p95 <= 3 seconds on agreed reference device and fixed workload; P02/P07 record device, method and sample size (proposed 20 runs). Additional editing latency, memory and file-size budgets established during P02. |
+| NFR-005 | Android 10+; test minimum supported OS and current target OS, phones/tablets, orientations. P02 determines compile/target SDK and supported ABIs. |
+| NFR-006 | Adaptive phone and tablet layout, portrait/landscape, light/dark/system preference. |
+| NFR-007 | TalkBack labels/focus, scalable text, contrast and accessible controls; test representative workflows. |
+| NFR-008 | Modular, maintainable, testable architecture; format adapters and clear contracts; no simulated editor functions in release. |
+| NFR-009 | Validate malformed, oversized, hostile, encrypted and unsupported files; bounded resource use; sandbox parsing where feasible; no macro/script execution by default; no arbitrary external-link fetching. |
+| NFR-010 | Recover changes up to last valid autosave checkpoint after process termination; proposed interval <=30 seconds when actively editing, subject to P02 measurement. |
+| NFR-011 | License-compatible dependencies; SBOM, notices, source obligations, redistribution review. No paid SDK or service without explicit approval. |
+| NFR-012 | Least privilege and user-selected file/directory access; no broad storage permissions by default, no access outside grants. |
+| NFR-013 | Document fidelity: preserve unedited supported structures, formulas, layout, styles and media within format-specific validated scope. Never silently discard unsupported features; warn, block overwrite or offer save-as. |
+| NFR-014 | GitHub Actions reproducible documented builds with pinned toolchain/dependencies, tests, APK and AAB artifacts, hashes and signing separation. Byte-identical unsigned builds to be assessed; signed release keys protected, no secrets committed. |
+| NFR-015 | Release gate: no open P0/P1 release-blocking defects, no known critical security/data-loss defects; supported features verified, actual evidence and limitations published. |
 
-## Acceptance criteria (specified, not executed)
-- AC-001: Create, edit, save and reopen DOCX with text/images/tables.
-- AC-002: Edit XLSX values/formulas; verify recalculation.
-- AC-003: Create PPTX, insert/rearrange slides, reopen.
-- AC-004: Merge, split, annotate and reorder PDF pages.
-- AC-005: Edit CSV without corrupting quoting, delimiters or encoding.
-- AC-006: All supported core operations pass in airplane mode.
-- AC-007: Saved representative documents reopen in independent compatible editors without repair warnings; record fidelity limitations.
-- AC-008: Forced termination recovers last autosave checkpoint.
-- AC-009: Light/dark/system modes apply consistently.
-- AC-010: Unauthorized storage access rejected; denied/revoked permissions handled safely.
-- AC-011: Interrupted save preserves previous valid document.
-- AC-012: Malformed/unsupported files produce controlled errors.
-- AC-013: Signed APK installs and runs on supported Android devices; CI produces APK/AAB using documented toolchain.
-- AC-014: No unresolved critical security/data-loss defects.
-- AC-015: Cold startup meets agreed reference-device performance target; profile memory/rendering/large files.
-- AC-016: DOCX advanced styles, headers/footers, layout and undo/redo round trip.
-- AC-017: XLSX filters/sorting/charts/multi-sheet formatting and formulas round trip.
-- AC-018: PPTX layouts, shapes/images, presentation rendering and edits round trip.
-- AC-019: Create PDF; rotate/delete pages; validate output in independent viewer.
-- AC-020: POC edits existing PDF text and images and reopens saved file; report actual object-level capability/fidelity and limitations; annotations not equivalent.
-- AC-021: TXT/CSV create/edit/save/reopen; preserve encoding and intended row/column changes.
-- AC-022: Authorized workspace CRUD/search/rename/move/copy/delete works; confirm destructive operations.
-- AC-023: Supported conversions run offline; outputs valid; report loss/unsupported pairs.
-- AC-024: Android 10+ phone/tablet orientation, responsive touch, themes, TalkBack, contrast and scalable text verified.
-- AC-025: Merged manifest has no INTERNET permission; inspect dependencies/runtime for no analytics, ads, remote processing or auth; operate offline.
-- AC-026: Scan multi-page document locally; crop/correct perspective; export valid PDF.
-- AC-027: Run OCR locally on representative fixtures; report languages, accuracy and limitations; thresholds set in planning.
-- AC-028: Audit licenses, paid dependencies, modularity, secure signing, pinned builds and production completeness.
-- AC-029: Print using Android supported local mechanism; explicitly share via user action; app has no network access.
-- AC-030: POCs open/edit/save original DOC/XLS/PPT natively and evaluate ODT/ODS/ODP; compare independent readers; document limitations, licensing and alternatives; any legacy downgrade needs explicit approval.
+## Business rules and user journeys
+- BR-001: Default to local user-controlled files; ask consent before overwrite, irreversible deletion, sharing or external app handoff. Handle revoked permissions and unavailable providers gracefully.
+- BR-002: Do not execute embedded macros, scripts or remote links. Preserve unsupported content where safe and documented; reject unsafe inputs.
+- BR-003: Opening a file does not modify it. Lossy conversion is explicit, preferably creates a new file, and never silently overwrites source.
+- BR-004: Unsupported/encrypted/protected/signed features require truthful status and safe fallback. Warn before invalidating signatures. No bypass of document protection.
+- BR-005: No public release claim or Play Store publication without authorization; private debug builds clearly labeled.
+- Journey J01: select or create document -> format editor -> edit/undo -> validate/save -> independently reopen.
+- Journey J02: select spreadsheet -> change inputs/formulas -> recalculate -> save/reopen -> verify values and layout.
+- Journey J03: select PDF -> annotate/page operations or supported true content editing -> save-as -> inspect output.
+- Journey J04: scan -> crop/rotate -> local OCR -> review -> save searchable PDF/text where supported.
+- Journey J05: process terminated mid-edit/save -> recover last checkpoint -> verify source remains valid.
+- Journey J06: browse/search -> rename/copy/move/delete with consent -> permission revoked -> controlled error.
+- Journey J07: select supported conversion -> see fidelity warning -> create output -> print/share only by explicit handoff.
 
-## User journeys
-- Launch offline, authorize storage, browse/create/open, edit, save safely, reopen, optionally export/print/share.
-- Edit representative documents, spreadsheets and slides; verify fidelity; disclose unsupported features before loss.
-- View/create/annotate/manipulate PDF; full existing text/image editing remains a target.
-- Scan and OCR locally, convert/export; recover interrupted edits and change themes.
+## Proposed phased release boundaries
+R0: architecture proofs of concept (not public product release); evaluate engine embedding, offline operation, license, editing fidelity, performance, packaging and threat model. R1: shell, file manager, TXT/CSV, basic PDF tools, recovery, themes. R2: DOCX vertical slice. R3: XLSX vertical slice. R4: PPTX vertical slice. R5: scanning, OCR, conversions, print/share, app lock and hardening. R6: legacy formats, full PDF content editing, OpenDocument support and full compatibility qualification; feasibility work starts in R0 and delivery may be brought forward if validated. Each release is subject to independently passing applicable acceptance tests. R1 is not the complete Office suite; public first release scope and release authorization remain user decisions.
 
-## Proposed R0–R6 roadmap for reconciliation (not approved architecture)
-R0 engine/format/licensing feasibility and architecture; R1 workspace/offline foundation; R2 modern document/spreadsheet/presentation editors; R3 PDF utilities and content editing after feasibility; R4 scanning/OCR/conversion/printing/sharing; R5 legacy/OpenDocument capability subject to feasibility and explicit scope decision; R6 production validation and release. Exact original phase allocations unavailable; PLAN-001 must confirm milestones without dropping targets. Each feature release must be production-quality and gated.
+## Explicit out of scope unless approved
+Cloud storage/sync, collaboration, online accounts, remote AI, ads/analytics, server conversion, paid dependencies, iOS/desktop applications, macro execution, guaranteed editing of every possible Office/PDF feature, bypassing document security, automatic Play Store submission. No promise of universal pixel-perfect fidelity; define supported feature matrix and corpus with P02.
 
-## Approval
-2026-12-12 Product Owner: “APPROVE DISC-001 BASELINE v1.0. Proceed with the GitHub documentation commit, feature branch and pull request. Preserve independent review and completion gates, then prepare PLAN-001 for activation.”
-Scope approval recorded. Independent review and final task acceptance pending; no G2–G5 approval.
+## Unresolved / architecture gates
+U01 engine integration and redistribution license (including Android offline embedding, native ABI/packaging and source obligations); U02 native legacy write and round-trip; U03 true PDF text/image editing and scanned/protected/signed cases; U04 format fidelity corpus and feature limits; U05 device/size/performance budgets; U06 OCR language/model packaging and accuracy; U07 Android target SDK, ABI and release signing custody; U08 ODF technical capability and fidelity validation; U09 provider save atomicity, backup/recovery policy; U10 whether public release begins at R1 or after core Office editors. None authorizes scope reduction. P02 must report actual experiments, failures, costs and tradeoffs; obtain approval for material exceptions.
+
+## Success metrics (proposed)
+100% applicable mandatory acceptance tests pass at each release; zero INTERNET permission in merged manifest; zero known release-blocking/security/data-loss defects; 100% supported corpus files reopen in independent compatible readers without repair warnings; p95 cold start target as above; documented fidelity comparison, actual test devices and build provenance. No measured results exist yet.
+
+See REQUIREMENTS_TRACEABILITY.md for test definitions. Stakeholder approval is recorded in DECISIONS.md; independent review and canonical merge are pending. No implementation or test result claimed.

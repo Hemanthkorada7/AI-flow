@@ -1,20 +1,28 @@
-# Decisions — DISC-001
+# Decisions — DISC-001 baseline v1.0
+The user's Q1–Q9 choices were supplied on 2026-12-12. The user subsequently approved baseline v1.0 on 2026-12-12. Independent review and merge are separate outstanding gates.
 
-2026-12-12 Product Owner: “APPROVE DISC-001 BASELINE v1.0. Proceed with the GitHub documentation commit, feature branch and pull request. Preserve independent review and completion gates, then prepare PLAN-001 for activation.”
-
-| Decision | Approved direction | Excluded / unresolved |
+| ID | Decision | Status |
 |---|---|---|
-| Q1 | Personal and public use | Neither audience excluded |
-| Q2 | Strictly offline, no INTERNET permission | No cloud, analytics, ads or mandatory online auth |
-| Q3 | Advanced editing comparable to mobile Office suites | Basic viewing alone insufficient |
-| Q4 | Evaluate full native DOC/XLS/PPT editing and saving | No silent conversion-only downgrade; prove limitations and alternatives |
-| Q5 | Full PDF content editing including existing text/images, annotation, page operations, creation | Validate actual engine capabilities; no annotation-only substitute |
-| Q6 | Prefer open-source/license-compatible dependencies | Paid SDK/service requires explicit approval |
-| Q7 | Scanning, offline OCR, conversion, printing, sharing | No remote processing |
-| Q8 | Phased production-quality releases | No placeholder releases |
-| Q9 | Android 10+ phones/tablets | No increased minimum OS without approval |
-| Additional | Premium iOS-inspired UI, light/dark/system themes, unified workspace, CRUD/fidelity/recovery, CI artifacts | Engine, frameworks, licensing and exact milestones remain unapproved |
+| D-001 | Personal and public audience | User-confirmed direction |
+| D-002 | Strictly offline; no INTERNET permission, telemetry, ads, remote processing or mandatory login | User-confirmed |
+| D-003 | Advanced mobile Office editing | User-confirmed |
+| D-004 | Evaluate native DOC/XLS/PPT write; no silent conversion downgrade | User-confirmed target, feasibility open |
+| D-005 | Full PDF content editing plus annotations/pages/creation; validate capability | User-confirmed target, feasibility open |
+| D-006 | Open-source/license-compatible preference; paid SDK/services require approval | User-confirmed |
+| D-007 | Scanner, OCR, conversion, printing and sharing | User-confirmed |
+| D-008 | Phased production-quality releases | User-confirmed |
+| D-009 | Android 10+, phones/tablets | User-confirmed |
+| D-010 | Light/dark/system iOS-inspired UI, unified workspace, integrity, recovery, least privilege, modularity, no fake editors, CI APK/AAB | User-confirmed |
+| D-011 | Local engine candidates, Android UI stack, ABI and license selection | Pending P02; no engine approved |
+| D-012 | R0–R6 ordering, proposed performance/autosave targets, English OCR, optional biometric lock, TXT/ODF scope retained from discovery | Stakeholder-approved planning defaults; detailed architecture validation pending |
+| D-013 | Public first-release boundary, signing custody, test corpus, size budgets and OCR additional languages | Open for P02 and release approval |
 
-RECONSTRUCTION — independent reconciliation required. The exact approved v1.0 tables were not retrievable; the earlier discovery draft (FR-001–014, NFR-001–012, AC-001–015), later explicit stakeholder decisions and approved baseline summary were recovered. Existing draft identifiers and intent are retained where possible; expanded IDs, test wording, mappings and roadmap are proposed normalization, not a verbatim copy or newly approved scope. Resolve any discrepancy with Product Owner before merge/completion. No application tests executed.
+Rejected directions: cloud-required editing, remote processing, network-first design, silent loss or conversion-only replacement of native legacy format goal, unapproved paid SDK. Server-based editing is incompatible with strict offline requirement. Native vs embedded engine remains open. No actual costs incurred, no production release authorized.
 
-P02 to evaluate candidate engines, native legacy and PDF feasibility, licensing/distribution, fidelity corpus, offline Android storage/printing, OCR, performance, app size, build/signing, threat model and recovery. Compare options and tradeoffs; seek G2 approval before implementation. No production release approved.
+## Approval evidence
+
+Date: 2026-12-12. Actor: project stakeholder in ChatGPT. Exact approval:
+
+> APPROVE DISC-001 BASELINE v1.0. Proceed with the GitHub documentation commit, feature branch and pull request. Preserve independent review and completion gates, then prepare PLAN-001 for activation.
+
+Scope: documentation commit and feature branch / pull request only. Independent review, CI validation, merge and task completion are not implied by this approval. No engine selection, paid service, public release or deployment is authorized.
