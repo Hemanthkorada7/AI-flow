@@ -1,0 +1,542 @@
+{
+  "tasks": [
+    {
+      "id": "DES-001",
+      "role": "P03",
+      "title": "Adaptive shell and editor design",
+      "depends_on": [
+        "PLAN-001"
+      ],
+      "acceptance": [
+        "G3 approval; accessible phone/tablet designs and error/recovery flows"
+      ],
+      "status": "BACKLOG",
+      "evidence": [],
+      "phase": "R1",
+      "requirements": [
+        "FR-006",
+        "FR-009",
+        "NFR-006",
+        "NFR-007"
+      ]
+    },
+    {
+      "id": "BUILD-001",
+      "role": "P08",
+      "title": "Pinned Android toolchain and build pipeline",
+      "depends_on": [
+        "PLAN-001"
+      ],
+      "acceptance": [
+        "Clean unsigned APK/AAB, manifest audit, dependency locks and SBOM"
+      ],
+      "status": "BACKLOG",
+      "evidence": [],
+      "phase": "R1",
+      "requirements": [
+        "NFR-005",
+        "NFR-011",
+        "NFR-014"
+      ]
+    },
+    {
+      "id": "CORE-001",
+      "role": "P04",
+      "title": "SAF workspace and recovery core",
+      "depends_on": [
+        "PLAN-001",
+        "BUILD-001"
+      ],
+      "acceptance": [
+        "AC-010/011/016; revoked grants and interrupted writes preserve last valid copy"
+      ],
+      "status": "BACKLOG",
+      "evidence": [],
+      "phase": "R1",
+      "requirements": [
+        "FR-006",
+        "FR-008",
+        "NFR-003",
+        "NFR-010",
+        "NFR-012"
+      ]
+    },
+    {
+      "id": "APP-001",
+      "role": "P05",
+      "title": "Adaptive application shell and workspace UI",
+      "depends_on": [
+        "DES-001",
+        "CORE-001"
+      ],
+      "acceptance": [
+        "AC-009/016/027; navigation, themes, accessibility"
+      ],
+      "status": "BACKLOG",
+      "evidence": [],
+      "phase": "R1",
+      "requirements": [
+        "FR-006",
+        "FR-009"
+      ]
+    },
+    {
+      "id": "TXT-001",
+      "role": "P05",
+      "title": "TXT and CSV vertical slice",
+      "depends_on": [
+        "APP-001"
+      ],
+      "acceptance": [
+        "AC-005/017/018 plus save/recovery on Android"
+      ],
+      "status": "BACKLOG",
+      "evidence": [],
+      "phase": "R1",
+      "requirements": [
+        "FR-005",
+        "FR-017",
+        "FR-008"
+      ]
+    },
+    {
+      "id": "PDF-001",
+      "role": "P05",
+      "title": "PDF reading, creation and page operations",
+      "depends_on": [
+        "APP-001"
+      ],
+      "acceptance": [
+        "AC-004 and AC-008/011/012; independent renderer checks"
+      ],
+      "status": "BACKLOG",
+      "evidence": [],
+      "phase": "R1",
+      "requirements": [
+        "FR-004",
+        "FR-008"
+      ]
+    },
+    {
+      "id": "QA-001",
+      "role": "P07",
+      "title": "R1 integration and acceptance",
+      "depends_on": [
+        "TXT-001",
+        "PDF-001"
+      ],
+      "acceptance": [
+        "Applicable AC tests with device/build/corpus evidence; G4; no P0/P1 defects"
+      ],
+      "status": "BACKLOG",
+      "evidence": [],
+      "phase": "R1",
+      "requirements": [
+        "NFR-001",
+        "NFR-015"
+      ]
+    },
+    {
+      "id": "REL-001",
+      "role": "P08",
+      "title": "R1 release candidate",
+      "depends_on": [
+        "QA-001"
+      ],
+      "acceptance": [
+        "Signed release artifacts, checksums, rollback and G5 before distribution"
+      ],
+      "status": "BACKLOG",
+      "evidence": [],
+      "phase": "R1",
+      "requirements": [
+        "NFR-014",
+        "NFR-015"
+      ]
+    },
+    {
+      "id": "OFF-001",
+      "role": "P04",
+      "title": "Validated on-device Office engine adapter",
+      "depends_on": [
+        "BUILD-001",
+        "CORE-001"
+      ],
+      "acceptance": [
+        "Android engine contract, offline package, native safety and selected license obligations"
+      ],
+      "status": "BACKLOG",
+      "evidence": [],
+      "phase": "R2",
+      "requirements": [
+        "NFR-008",
+        "NFR-009",
+        "NFR-011",
+        "NFR-013"
+      ]
+    },
+    {
+      "id": "DOC-001",
+      "role": "P05",
+      "title": "DOCX vertical slice",
+      "depends_on": [
+        "OFF-001",
+        "APP-001"
+      ],
+      "acceptance": [
+        "AC-001/007/008/011/018 plus declared fidelity"
+      ],
+      "status": "BACKLOG",
+      "evidence": [],
+      "phase": "R2",
+      "requirements": [
+        "FR-001",
+        "FR-008"
+      ]
+    },
+    {
+      "id": "QA-002",
+      "role": "P07",
+      "title": "R2 validation",
+      "depends_on": [
+        "QA-001",
+        "DOC-001"
+      ],
+      "acceptance": [
+        "G4 and all applicable R1/R2 acceptance tests"
+      ],
+      "status": "BACKLOG",
+      "evidence": [],
+      "phase": "R2",
+      "requirements": [
+        "NFR-015"
+      ]
+    },
+    {
+      "id": "REL-002",
+      "role": "P08",
+      "title": "R2 release candidate",
+      "depends_on": [
+        "QA-002"
+      ],
+      "acceptance": [
+        "Signed artifacts, release notes, G5 before distribution"
+      ],
+      "status": "BACKLOG",
+      "evidence": [],
+      "phase": "R2",
+      "requirements": [
+        "NFR-014"
+      ]
+    },
+    {
+      "id": "XLS-001",
+      "role": "P05",
+      "title": "XLSX vertical slice",
+      "depends_on": [
+        "OFF-001",
+        "APP-001",
+        "QA-002"
+      ],
+      "acceptance": [
+        "AC-002/007/008/011/018; supported formula results and independent reopen"
+      ],
+      "status": "BACKLOG",
+      "evidence": [],
+      "phase": "R3",
+      "requirements": [
+        "FR-002",
+        "FR-008"
+      ]
+    },
+    {
+      "id": "QA-003",
+      "role": "P07",
+      "title": "R3 validation",
+      "depends_on": [
+        "XLS-001"
+      ],
+      "acceptance": [
+        "G4 and all applicable acceptance tests"
+      ],
+      "status": "BACKLOG",
+      "evidence": [],
+      "phase": "R3",
+      "requirements": [
+        "NFR-015"
+      ]
+    },
+    {
+      "id": "REL-003",
+      "role": "P08",
+      "title": "R3 release candidate",
+      "depends_on": [
+        "QA-003"
+      ],
+      "acceptance": [
+        "Signed artifacts, release notes, G5 before distribution"
+      ],
+      "status": "BACKLOG",
+      "evidence": [],
+      "phase": "R3",
+      "requirements": [
+        "NFR-014"
+      ]
+    },
+    {
+      "id": "PPT-001",
+      "role": "P05",
+      "title": "PPTX vertical slice",
+      "depends_on": [
+        "OFF-001",
+        "APP-001",
+        "QA-003"
+      ],
+      "acceptance": [
+        "AC-003/007/008/011/018; preview and independent reopen"
+      ],
+      "status": "BACKLOG",
+      "evidence": [],
+      "phase": "R4",
+      "requirements": [
+        "FR-003",
+        "FR-008"
+      ]
+    },
+    {
+      "id": "QA-004",
+      "role": "P07",
+      "title": "R4 validation",
+      "depends_on": [
+        "PPT-001"
+      ],
+      "acceptance": [
+        "G4 and all applicable acceptance tests"
+      ],
+      "status": "BACKLOG",
+      "evidence": [],
+      "phase": "R4",
+      "requirements": [
+        "NFR-015"
+      ]
+    },
+    {
+      "id": "REL-004",
+      "role": "P08",
+      "title": "R4 release candidate",
+      "depends_on": [
+        "QA-004"
+      ],
+      "acceptance": [
+        "Signed artifacts, release notes, G5 before distribution"
+      ],
+      "status": "BACKLOG",
+      "evidence": [],
+      "phase": "R4",
+      "requirements": [
+        "NFR-014"
+      ]
+    },
+    {
+      "id": "SCAN-001",
+      "role": "P05",
+      "title": "Camera scanning and offline OCR",
+      "depends_on": [
+        "QA-004",
+        "PDF-001"
+      ],
+      "acceptance": [
+        "AC-020/021; bundled model, accuracy corpus and denied permission tests"
+      ],
+      "status": "BACKLOG",
+      "evidence": [],
+      "phase": "R5",
+      "requirements": [
+        "FR-011",
+        "FR-012"
+      ]
+    },
+    {
+      "id": "CONV-001",
+      "role": "P06",
+      "title": "Local conversion and explicit print/share",
+      "depends_on": [
+        "QA-004",
+        "OFF-001",
+        "PDF-001"
+      ],
+      "acceptance": [
+        "AC-019/023; loss warnings, original preserved and explicit handoff"
+      ],
+      "status": "BACKLOG",
+      "evidence": [],
+      "phase": "R5",
+      "requirements": [
+        "FR-007",
+        "FR-014"
+      ]
+    },
+    {
+      "id": "LOCK-001",
+      "role": "P04",
+      "title": "Optional local app lock",
+      "depends_on": [
+        "QA-004",
+        "CORE-001"
+      ],
+      "acceptance": [
+        "AC-022; fail-safe credential behavior; no encryption claim"
+      ],
+      "status": "BACKLOG",
+      "evidence": [],
+      "phase": "R5",
+      "requirements": [
+        "FR-013"
+      ]
+    },
+    {
+      "id": "QA-005",
+      "role": "P07",
+      "title": "R5 integration",
+      "depends_on": [
+        "SCAN-001",
+        "CONV-001",
+        "LOCK-001"
+      ],
+      "acceptance": [
+        "G4 and all applicable acceptance tests"
+      ],
+      "status": "BACKLOG",
+      "evidence": [],
+      "phase": "R5",
+      "requirements": [
+        "NFR-015"
+      ]
+    },
+    {
+      "id": "REL-005",
+      "role": "P08",
+      "title": "R5 release candidate",
+      "depends_on": [
+        "QA-005"
+      ],
+      "acceptance": [
+        "Signed artifacts, release notes, G5 before distribution"
+      ],
+      "status": "BACKLOG",
+      "evidence": [],
+      "phase": "R5",
+      "requirements": [
+        "NFR-014"
+      ]
+    },
+    {
+      "id": "LEG-001",
+      "role": "P05",
+      "title": "Original-format DOC/XLS/PPT editor qualification",
+      "depends_on": [
+        "OFF-001",
+        "QA-005"
+      ],
+      "acceptance": [
+        "AC-024 and AC-007; no conversion-only fallback claimed"
+      ],
+      "status": "BACKLOG",
+      "evidence": [],
+      "phase": "R6",
+      "requirements": [
+        "FR-015"
+      ]
+    },
+    {
+      "id": "PDF-002",
+      "role": "P05",
+      "title": "True existing PDF object editing",
+      "depends_on": [
+        "PDF-001",
+        "QA-005"
+      ],
+      "acceptance": [
+        "AC-025 and AC-007; native object edits; no overlays claimed as editing"
+      ],
+      "status": "BACKLOG",
+      "evidence": [],
+      "phase": "R6",
+      "requirements": [
+        "FR-016"
+      ]
+    },
+    {
+      "id": "ODF-001",
+      "role": "P05",
+      "title": "ODF editing qualification",
+      "depends_on": [
+        "OFF-001",
+        "QA-005"
+      ],
+      "acceptance": [
+        "AC-026 and AC-007; independent readers"
+      ],
+      "status": "BACKLOG",
+      "evidence": [],
+      "phase": "R6",
+      "requirements": [
+        "FR-018"
+      ]
+    },
+    {
+      "id": "QA-006",
+      "role": "P07",
+      "title": "Full format and security acceptance",
+      "depends_on": [
+        "LEG-001",
+        "PDF-002",
+        "ODF-001"
+      ],
+      "acceptance": [
+        "G4 and all applicable acceptance tests including fidelity corpus"
+      ],
+      "status": "BACKLOG",
+      "evidence": [],
+      "phase": "R6",
+      "requirements": [
+        "NFR-015"
+      ]
+    },
+    {
+      "id": "REL-006",
+      "role": "P08",
+      "title": "Full suite release candidate",
+      "depends_on": [
+        "QA-006"
+      ],
+      "acceptance": [
+        "Signed artifacts, release notes, G5 before distribution"
+      ],
+      "status": "BACKLOG",
+      "evidence": [],
+      "phase": "R6",
+      "requirements": [
+        "NFR-014"
+      ]
+    },
+    {
+      "id": "MAINT-001",
+      "role": "P09",
+      "title": "Maintenance and vulnerability response",
+      "depends_on": [
+        "REL-006"
+      ],
+      "acceptance": [
+        "Maintenance runbook; release traceability and regression checks"
+      ],
+      "status": "BACKLOG",
+      "evidence": [],
+      "phase": "R6",
+      "requirements": [
+        "NFR-008",
+        "NFR-015"
+      ]
+    }
+  ]
+}

@@ -26,3 +26,6 @@ Date: 2026-12-12. Actor: project stakeholder in ChatGPT. Exact approval:
 > APPROVE DISC-001 BASELINE v1.0. Proceed with the GitHub documentation commit, feature branch and pull request. Preserve independent review and completion gates, then prepare PLAN-001 for activation.
 
 Scope: documentation commit and feature branch / pull request only. Independent review, CI validation, merge and task completion are not implied by this approval. No engine selection, paid service, public release or deployment is authorized.
+
+## P02 candidate ADRs (proposed only)
+ADR-001 Compose shell + embedded engine approach vs custom format libraries: prefer evaluation of embedded Office engine with separate PDF/OCR adapters; no engine selected. ADR-002 SAF user grant and transactional private copy/journal; default save-as where atomicity unproven. ADR-003 local Room metadata, no backend or cloud. ADR-004 min API29, proposed target/compile 36, arm64 + x86_64 evaluation. ADR-005 preserve legacy original-format write and true PDF edits as mandatory gated targets. ADR-006 per-phase release gates; no public first-release boundary selected. ADR-007 proposed budgets/corpus in architecture; not measured or approved. All require G2, with U01–U10 still open. No paid SDK authorized.
