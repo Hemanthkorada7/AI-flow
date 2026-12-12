@@ -1,0 +1,29 @@
+{
+  "tasks": [
+    {
+      "id": "DISC-001",
+      "role": "P01",
+      "title": "Discover and approve requirements",
+      "depends_on": [],
+      "acceptance": [
+        "Requirements and acceptance criteria recorded; user approval recorded"
+      ],
+      "status": "IN_PROGRESS",
+      "evidence": [],
+      "updated_at": "2026-12-12T05:56:57.985446+00:00"
+    },
+    {
+      "id": "PLAN-001",
+      "role": "P02",
+      "title": "Design architecture and task graph",
+      "depends_on": [
+        "DISC-001"
+      ],
+      "acceptance": [
+        "Architecture and plan reviewed; implementation task JSON prepared"
+      ],
+      "status": "BACKLOG",
+      "evidence": []
+    }
+  ]
+}
