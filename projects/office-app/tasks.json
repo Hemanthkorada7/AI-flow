@@ -29,8 +29,9 @@
       "acceptance": [
         "Architecture and plan reviewed; implementation task JSON prepared"
       ],
-      "status": "BACKLOG",
-      "evidence": []
+      "status": "IN_PROGRESS",
+      "evidence": [],
+      "updated_at": "2026-12-12"
     }
   ]
 }
